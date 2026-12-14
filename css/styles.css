@@ -83,3 +83,5 @@ h1{font-size:3.2rem}
 .gallery{grid-template-columns:repeat(4,1fr)}
 .two{grid-template-columns:1fr 1.4fr;align-items:start}
 }
+
+.notice{margin:0;padding:.5rem 1rem;background:var(--ink);color:var(--white);font-size:.85rem;text-align:center}
