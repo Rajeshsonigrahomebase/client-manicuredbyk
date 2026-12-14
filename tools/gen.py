@@ -116,18 +116,18 @@ rows="".join(f'<li><strong>{n}</strong><span>from £{DET[n][1]}</span><p class="
 RAIL=["gift-wreath-red","pearl-shimmer","floral-blush","emerald-glitter","milky-pink"]
 tiles="".join(f'<div>{media(k,"4-5",px=0.06,photo=k)}</div>' for k in RAIL)
 
-pages["index.html"]=("Gel and gel polish nails in Syston, Leicester","Home-based nail studio in Syston, Leicester specialising in gel polish and gel builds. Book on WhatsApp.",f'''
+pages["index.html"]=("Builder gel and gel polish nails in Syston, Leicester","Home-based nail studio in Syston, Leicester specialising in builder gel and gel polish. Book on WhatsApp.",f'''
 <section class="hero" data-theme="greige">
 <div class="hero-copy" data-hero-copy>
-<p class="eyebrow">Gel &amp; gel polish · Syston, Leicester</p>
+<p class="eyebrow">Builder gel &amp; gel polish · Syston, Leicester</p>
 <h1><span class="ln"><span>Considered nails,</span></span><span class="ln"><span>beautifully finished.</span></span></h1>
-<p class="lead">A private home studio for gel and gel polish builds. Simple to book, a pleasure to visit.</p>
+<p class="lead">A private home studio for builder gel and gel polish. Simple to book, a pleasure to visit.</p>
 <a class="btn btn-lg" href="{WA}">Book now</a>
 </div>
 <a class="scroll-cue" href="#intro" aria-label="Scroll to content"><span></span></a>
 </section>
 
-{sec('<p class="eyebrow rv">Manicured by K</p><p class="statement rv">Gel and gel polish builds, finished with care in a private home studio in Syston, Leicester.</p>','',' id="intro"')}
+{sec('<p class="eyebrow rv">Manicured by K</p><p class="statement rv">Builder gel and gel polish, finished with care in a private home studio in Syston, Leicester.</p>','',' id="intro"')}
 
 {ART}
 
@@ -138,7 +138,7 @@ pages["index.html"]=("Gel and gel polish nails in Syston, Leicester","Home-based
 
 {sec(f'<div class="rv" style="margin-bottom:2.5rem"><p class="eyebrow">The gallery</p><h2 class="rv">Recent sets.</h2></div><div class="rail rv-stagger">{tiles}</div><p class="rv"><a class="btn btn-line on-light" href="gallery.html">View the gallery</a></p>')}
 
-{sec(f'<div class="two"><div>{media("Khushboo","4-5",px=0.08,mask=True,photo="khushboo")}</div><div><p class="eyebrow rv">Meet Khushboo</p><h2 class="rv">A personal, unhurried appointment.</h2><p class="rv">I&rsquo;m a gel and gel polish specialist working from a private home studio in Syston, Leicester. I also work full time as a teacher, so appointments are in the evenings and on Saturdays.</p><p class="rv"><a class="step-link" href="about.html">About Khushboo</a></p></div></div>','alt')}
+{sec(f'<div class="two"><div>{media("Khushboo","4-5",px=0.08,mask=True,photo="khushboo")}</div><div><p class="eyebrow rv">Meet Khushboo</p><h2 class="rv">A personal, unhurried appointment.</h2><p class="rv">I&rsquo;m a builder gel and gel polish specialist working from a private home studio in Syston, Leicester. I also work full time as a teacher, so appointments are in the evenings and on Saturdays.</p><p class="rv"><a class="step-link" href="about.html">About Khushboo</a></p></div></div>','alt')}
 
 {sec(f'<div class="two flip"><div><p class="eyebrow rv">The studio</p><h2 class="rv">By appointment, in Syston.</h2><p class="rv">A calm, private home studio. The full address is shared once your booking is confirmed.</p><p class="meta rv">Booking hours: {HOURS}.</p><blockquote class="rv">[TESTIMONIAL]<footer>[CLIENT FIRST NAME, only with written permission]</footer></blockquote></div><div>{media("studio","4-5",px=0.08,mask=True)}</div></div>')}
 
@@ -148,24 +148,24 @@ pages["index.html"]=("Gel and gel polish nails in Syston, Leicester","Home-based
 
 # ---------- SERVICES ----------
 cards="".join(f'''<article class="card rv">{media(n,"4-5",photo=SPH.get(n))}<h2 style="font-size:1.9rem">{n}</h2><p>{d}</p><p class="meta">{DET[n][0]} · from £{DET[n][1]}</p><a class="btn" href="contact.html?service={n.replace(" ","+")}">Book this</a></article>''' for n,d in SERV)
-pages["services.html"]=("Services","Gel polish, gel builds and more, by appointment in Syston, Leicester.",head("Services","Treatments","All appointments are by appointment only.")+sec(f'<div class="grid3">{cards}</div>')+cta("Ready when you are."))
+pages["services.html"]=("Services","Builder gel, gel polish and more, by appointment in Syston, Leicester.",head("Services","Treatments","All appointments are by appointment only.")+sec(f'<div class="grid3">{cards}</div>')+cta("Ready when you are."))
 
 # ---------- GALLERY ----------
 th="".join(f'<div class="rv"><button class="thumb" aria-label="Enlarge photo: {PHOTOS[k][3]}">{media(k,"4-5",photo=k)}</button></div>' for k in PHOTOS if k != "khushboo")
-pages["gallery.html"]=("Gallery","A selection of nails by Manicured by K.",head("Gallery","Recent sets","Only photos shared with the client&rsquo;s written consent appear here.")+sec(f'<div class="gallery">{th}</div><p class="rv" style="margin-top:2.5rem"><a class="btn btn-line on-light" href="{IG}">See more on Instagram</a></p>')+'<dialog id="lightbox" aria-label="Enlarged photo"><button class="close" aria-label="Close">Close</button><div id="lb-content"></div></dialog>'+cta("Love a set?"))
+pages["gallery.html"]=("Gallery","A selection of builder gel and gel polish nails by Manicured by K.",head("Gallery","Recent sets","Only photos shared with the client&rsquo;s written consent appear here.")+sec(f'<div class="gallery">{th}</div><p class="rv" style="margin-top:2.5rem"><a class="btn btn-line on-light" href="{IG}">See more on Instagram</a></p>')+'<dialog id="lightbox" aria-label="Enlarged photo"><button class="close" aria-label="Close">Close</button><div id="lb-content"></div></dialog>'+cta("Love a set?"))
 
 # ---------- PRICES ----------
 trs="".join(f"<tr><td>{n}</td><td>{DET[n][0]}</td><td>from £{DET[n][1]}</td></tr>" for n,_ in SERV)
-pages["prices.html"]=("Prices","Price list for gel polish and gel builds.",head("Prices","Price list")+sec(f'<div class="table-wrap rv"><table><caption class="sr">Price list</caption><thead><tr><th scope="col">Service</th><th scope="col">Duration</th><th scope="col">Price</th></tr></thead><tbody>{trs}</tbody></table></div><h2 class="rv" style="margin-top:4rem;font-size:clamp(1.8rem,4vw,2.6rem)">Deposit and cancellation</h2><p class="rv">A £10 deposit secures your appointment and is taken off the final price. Please give at least 24 hours&rsquo; notice to move or cancel, otherwise the deposit is not refundable.</p>')+cta())
+pages["prices.html"]=("Prices","Price list for builder gel and gel polish.",head("Prices","Price list")+sec(f'<div class="table-wrap rv"><table><caption class="sr">Price list</caption><thead><tr><th scope="col">Service</th><th scope="col">Duration</th><th scope="col">Price</th></tr></thead><tbody>{trs}</tbody></table></div><h2 class="rv" style="margin-top:4rem;font-size:clamp(1.8rem,4vw,2.6rem)">Deposit and cancellation</h2><p class="rv">A £10 deposit secures your appointment and is taken off the final price. Please give at least 24 hours&rsquo; notice to move or cancel, otherwise the deposit is not refundable.</p>')+cta())
 
 # ---------- ABOUT ----------
-pages["about.html"]=("About","About Khushboo and Manicured by K, a home nail studio in Syston, Leicester.",head("About","Hello, I&rsquo;m Khushboo")+sec(f'''<div class="two"><div>{media("portrait","4-5",px=0.08,mask=True,photo="khushboo")}</div><div><p class="rv">I&rsquo;m a gel and gel polish specialist working from a private home studio in Syston, Leicester. I also work full time as a teacher, so appointments are in the evenings and on Saturdays.</p>
+pages["about.html"]=("About","About Khushboo and Manicured by K, a builder gel and gel polish home studio in Syston, Leicester.",head("About","Hello, I&rsquo;m Khushboo")+sec(f'''<div class="two"><div>{media("portrait","4-5",px=0.08,mask=True,photo="khushboo")}</div><div><p class="rv">I&rsquo;m a builder gel and gel polish specialist working from a private home studio in Syston, Leicester. I also work full time as a teacher, so appointments are in the evenings and on Saturdays.</p>
 <h3 class="rv">Training</h3><p class="rv">[TRAINING AND QUALIFICATIONS]</p><h3 class="rv">Hygiene</h3><p class="rv">Clean tools and surfaces for every client and a fresh file for each appointment.</p>
 <h3 class="rv">The studio</h3><p class="rv">I work by appointment from a home studio in Syston, Leicester. The full address is shared once your booking is confirmed.</p></div></div>''')+cta("Come and visit."))
 
 # ---------- FAQS ----------
 faq=[("How long does an appointment take?","It depends on the service. See the prices page for typical durations."),("How do I book?","Message me on WhatsApp, call, or send the enquiry form on the contact page."),("What if I need to cancel?","Please give at least 24 hours&rsquo; notice. See the prices page for the deposit policy."),("How do I look after my gel nails?","See the aftercare guidance below.")]
-pages["faqs.html"]=("FAQs and aftercare","Answers to common questions and aftercare for gel and builds.",head("FAQs","Questions &amp; aftercare")+sec('<div class="rv">'+"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q,a in faq)+'</div><h2 class="rv" style="margin-top:4rem;font-size:clamp(1.8rem,4vw,2.6rem)">Aftercare</h2><div class="rv"><details open><summary>Gel polish</summary><p>Avoid using your nails as tools, wear gloves for cleaning, and moisturise your hands and cuticles daily. Do not peel or pick off polish; book a removal instead.</p></details><details><summary>Builder gel</summary><p>Use cuticle oil daily and avoid prying or picking. Book an infill every few weeks, and have builds removed professionally rather than at home.</p></details></div>')+cta("Still have a question?"))
+pages["faqs.html"]=("FAQs and aftercare","Answers to common questions and aftercare for builder gel and gel polish.",head("FAQs","Questions &amp; aftercare")+sec('<div class="rv">'+"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q,a in faq)+'</div><h2 class="rv" style="margin-top:4rem;font-size:clamp(1.8rem,4vw,2.6rem)">Aftercare</h2><div class="rv"><details open><summary>Gel polish</summary><p>Avoid using your nails as tools, wear gloves for cleaning, and moisturise your hands and cuticles daily. Do not peel or pick off polish; book a removal instead.</p></details><details><summary>Builder gel</summary><p>Use cuticle oil daily and avoid prying or picking. Book an infill every few weeks, and have builds removed professionally rather than at home.</p></details></div>')+cta("Still have a question?"))
 
 # ---------- CONTACT ----------
 opts="".join(f"<option>{n}</option>" for n,_ in SERV)
