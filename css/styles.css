@@ -1,0 +1,85 @@
+:root{--greige:#DDD4C3;--cream:#F6F1EA;--ink:#111;--taupe:#5A4E42;--sand:#C9BBA6;--white:#fff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--greige);color:var(--ink);font:400 1rem/1.7 Jost,system-ui,sans-serif;padding-bottom:4.5rem}
+img{max-width:100%;height:auto}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.2;margin:0 0 .6em}
+h1{font-size:2.4rem}h2{font-size:1.8rem}h3{font-size:1.3rem}
+a{color:var(--ink)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.skip{position:absolute;left:-999px;background:var(--ink);color:var(--white);padding:.5rem 1rem}
+.skip:focus{left:0;z-index:100}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.btn,.menu-btn,label{font-family:Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.2em;font-size:.75rem;font-weight:500}
+.btn{display:inline-block;background:var(--ink);color:var(--white);padding:1rem 1.6rem;text-decoration:none;border:0;cursor:pointer;text-align:center}
+.btn:hover{background:var(--taupe)}
+.btn:focus-visible{outline-color:var(--taupe)}
+.site-header{display:flex;justify-content:space-between;align-items:center;padding:.6rem 1.25rem;border-bottom:1px solid var(--sand);position:sticky;top:0;background:var(--greige);z-index:20}
+.brand img{display:block;height:44px;width:auto}
+.menu-btn{background:none;border:0;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:.7rem;padding:.6rem 0}
+.bars{display:block;width:24px;height:1px;background:var(--ink);position:relative}
+.bars::before,.bars::after{content:"";position:absolute;left:0;width:24px;height:1px;background:var(--ink)}
+.bars::before{top:-7px}.bars::after{top:7px}
+nav{display:none;position:fixed;inset:0;top:0;background:var(--greige);padding:6rem 1.5rem 2rem;z-index:15;overflow:auto}
+nav.open{display:block}
+nav ul{list-style:none;margin:0;padding:0}
+nav li{border-bottom:1px solid var(--sand)}
+nav a{display:block;padding:1rem 0;text-decoration:none;font-family:"Cormorant Garamond",serif;font-size:1.8rem}
+nav a[aria-current]{text-decoration:underline;text-underline-offset:6px}
+nav .nav-book{border:0;margin-top:1.5rem}
+nav .nav-book a{font-family:Montserrat,sans-serif;font-size:.75rem;color:var(--white)}
+.menu-btn{position:relative;z-index:30}
+main>section,.site-footer{padding:3rem 1.25rem;max-width:1100px;margin:0 auto}
+main>section.alt{max-width:none;background:var(--cream);padding-left:max(1.25rem,calc((100% - 1100px)/2));padding-right:max(1.25rem,calc((100% - 1100px)/2))}
+.hero{text-align:center}
+.logo-large{display:block;margin:0 auto 1.5rem}
+.lead{font-size:1.15rem;max-width:36rem;margin:0 auto 2rem}
+.page-head{text-align:center;padding-bottom:1rem}
+.photo{background:var(--cream);border:1px solid var(--sand);display:flex;align-items:center;justify-content:center;color:var(--taupe);font-size:.85rem;text-align:center;padding:.5rem;width:100%}
+.r4-5{aspect-ratio:4/5}.r1-1{aspect-ratio:1}.r16-10{aspect-ratio:16/10;margin-bottom:2rem}
+.grid3,.gallery,.strip{display:grid;gap:1.25rem;grid-template-columns:1fr}
+.strip,.gallery{grid-template-columns:1fr 1fr}
+.strip{margin-bottom:1.5rem}
+.card{background:var(--cream);padding:1.5rem;border:1px solid var(--sand);border-radius:2px}
+.card .photo{margin-bottom:1rem}
+.meta{color:var(--taupe)}
+blockquote{margin:0;font:500 1.4rem "Cormorant Garamond",serif}
+blockquote footer{font:.9rem Jost;color:var(--taupe);margin-top:.5rem}
+.two{display:grid;gap:2rem}
+.thumb{padding:0;border:0;background:none;cursor:pointer}
+dialog{border:1px solid var(--sand);background:var(--cream);max-width:min(90vw,520px);width:100%;padding:1rem}
+dialog::backdrop{background:rgba(17,17,17,.7)}
+.close{margin-bottom:1rem;background:var(--ink);color:var(--white);border:0;padding:.6rem 1rem;font:500 .7rem Montserrat;letter-spacing:.2em;text-transform:uppercase;cursor:pointer}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--cream)}
+th,td{text-align:left;padding:1rem;border-bottom:1px solid var(--sand)}
+th{font:500 .75rem Montserrat;letter-spacing:.2em;text-transform:uppercase}
+details{border-bottom:1px solid var(--sand);padding:1rem 0}
+summary{cursor:pointer;font:500 1.25rem "Cormorant Garamond",serif}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1.5rem}
+form{max-width:36rem;display:grid;gap:.5rem}
+label{margin-top:.8rem;color:var(--taupe)}
+input,select,textarea{font:inherit;padding:.8rem;background:var(--cream);border:1px solid var(--taupe);border-radius:0;width:100%}
+.check{text-transform:none;letter-spacing:0;font:400 .95rem Jost;display:flex;gap:.6rem;align-items:flex-start;color:var(--ink)}
+.check input{width:auto;margin-top:.45rem}
+form .btn{margin-top:1rem}
+.site-footer{text-align:center;border-top:1px solid var(--sand);color:var(--taupe)}
+.site-footer p{margin:.3rem 0}.site-footer a{color:var(--taupe)}
+.book-bar{position:fixed;bottom:0;left:0;right:0;padding:.7rem 1rem;background:var(--greige);border-top:1px solid var(--sand);z-index:10}
+.book-bar .btn{display:block}
+@media(min-width:48rem){
+body{padding-bottom:0}
+.book-bar,.menu-btn{display:none}
+nav{display:block;position:static;padding:0;overflow:visible;background:none}
+nav ul{display:flex;align-items:center;gap:1.75rem}
+nav li{border:0}
+nav a{padding:0;font:500 .75rem Montserrat;letter-spacing:.2em;text-transform:uppercase}
+nav .nav-book{margin:0}
+nav .nav-book a{padding:1rem 1.6rem;background:var(--ink)}
+.site-header{padding:.8rem 2.5rem}
+h1{font-size:3.2rem}
+.grid3{grid-template-columns:repeat(3,1fr)}
+.strip{grid-template-columns:repeat(4,1fr)}
+.gallery{grid-template-columns:repeat(4,1fr)}
+.two{grid-template-columns:1fr 1.4fr;align-items:start}
+}
