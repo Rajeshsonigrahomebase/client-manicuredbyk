@@ -5,12 +5,12 @@ IG="https://www.instagram.com/manicuredbyk/"
 HOURS="Tuesday to Friday 5pm to 9pm, Saturday 9am to 4pm"
 NAV=[("index.html","Home"),("services.html","Services"),("gallery.html","Gallery"),("prices.html","Prices"),("about.html","About"),("faqs.html","FAQs"),("contact.html","Contact")]
 SERV=[("Gel polish","Long-lasting, glossy colour on your natural nails."),
-("Gel builds","Added strength and length, shaped to suit you."),
+("Builder gel","Added strength and length, shaped to suit you."),
 ("Infills and maintenance","Keep your set looking fresh between full appointments."),
 ("Removal","Gentle removal of gel polish or builds."),
 ("Nail art","Simple designs and finishes added to any set.")]
-SPH={"Gel polish":"boudoir-red","Gel builds":"festive-gingerbread","Infills and maintenance":"sheer-nude-pearl","Nail art":"floral-blush"}
-DET={"Gel polish":("45 minutes","30"),"Gel builds":("2 hours","45"),"Infills and maintenance":("1 hour 30 minutes","35"),"Removal":("30 minutes","10"),"Nail art":("Varies","5")}
+SPH={"Gel polish":"boudoir-red","Builder gel":"festive-gingerbread","Infills and maintenance":"sheer-nude-pearl","Nail art":"floral-blush"}
+DET={"Gel polish":("45 minutes","30"),"Builder gel":("2 hours","45"),"Infills and maintenance":("1 hour 30 minutes","35"),"Removal":("30 minutes","10"),"Nail art":("Varies","5")}
 
 def page(fn,title,desc,body):
     cur=' aria-current="page"'
@@ -165,7 +165,7 @@ pages["about.html"]=("About","About Khushboo and Manicured by K, a home nail stu
 
 # ---------- FAQS ----------
 faq=[("How long does an appointment take?","It depends on the service. See the prices page for typical durations."),("How do I book?","Message me on WhatsApp, call, or send the enquiry form on the contact page."),("What if I need to cancel?","Please give at least 24 hours&rsquo; notice. See the prices page for the deposit policy."),("How do I look after my gel nails?","See the aftercare guidance below.")]
-pages["faqs.html"]=("FAQs and aftercare","Answers to common questions and aftercare for gel and builds.",head("FAQs","Questions &amp; aftercare")+sec('<div class="rv">'+"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q,a in faq)+'</div><h2 class="rv" style="margin-top:4rem;font-size:clamp(1.8rem,4vw,2.6rem)">Aftercare</h2><div class="rv"><details open><summary>Gel polish</summary><p>Avoid using your nails as tools, wear gloves for cleaning, and moisturise your hands and cuticles daily. Do not peel or pick off polish; book a removal instead.</p></details><details><summary>Gel builds</summary><p>Use cuticle oil daily and avoid prying or picking. Book an infill every few weeks, and have builds removed professionally rather than at home.</p></details></div>')+cta("Still have a question?"))
+pages["faqs.html"]=("FAQs and aftercare","Answers to common questions and aftercare for gel and builds.",head("FAQs","Questions &amp; aftercare")+sec('<div class="rv">'+"".join(f"<details><summary>{q}</summary><p>{a}</p></details>" for q,a in faq)+'</div><h2 class="rv" style="margin-top:4rem;font-size:clamp(1.8rem,4vw,2.6rem)">Aftercare</h2><div class="rv"><details open><summary>Gel polish</summary><p>Avoid using your nails as tools, wear gloves for cleaning, and moisturise your hands and cuticles daily. Do not peel or pick off polish; book a removal instead.</p></details><details><summary>Builder gel</summary><p>Use cuticle oil daily and avoid prying or picking. Book an infill every few weeks, and have builds removed professionally rather than at home.</p></details></div>')+cta("Still have a question?"))
 
 # ---------- CONTACT ----------
 opts="".join(f"<option>{n}</option>" for n,_ in SERV)
