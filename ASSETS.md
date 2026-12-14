@@ -4,6 +4,9 @@ The scroll animation is built and working. It currently shows labelled photo slo
 `assets/images/` and the section uses them automatically (ask Claude to rebuild the pages, or swap the
 `.ph` placeholders for `<img>` tags by hand).
 
+## Status
+Eight real photos (consent confirmed by the owner) are now used in the hero, treatments, gallery and services. Still needed: the aligned bare/painted pair and brush above, a portrait of Khushboo, a studio photo, and a removal photo.
+
 ## Honesty rules
 - Real photos of Khushboo's work are best. Use client hands only with written consent.
 - If you use AI-generated imagery, treat it as brand/mood imagery only. Do not put it in the Gallery or describe

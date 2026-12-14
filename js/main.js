@@ -29,7 +29,10 @@
   if (lb) {
     $$('.thumb').forEach(function (t) {
       t.addEventListener('click', function () {
-        $('#lb-content').innerHTML = $('.media', t).outerHTML;
+        var im = $('img', t);
+        $('#lb-content').innerHTML = im
+          ? '<img src="' + im.getAttribute('src') + '" alt="' + im.getAttribute('alt') + '">'
+          : $('.media', t).outerHTML;
         lb.showModal();
       });
     });
