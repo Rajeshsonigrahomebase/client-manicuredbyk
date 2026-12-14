@@ -108,7 +108,7 @@
       var hr = hero.getBoundingClientRect();
       if (hr.bottom > 0) {
         var p = clamp(-hr.top / hr.height);
-        heroMedia.style.transform = 'scale(' + (1 + 0.12 * p).toFixed(4) + ') translate3d(0,' + (p * 6).toFixed(2) + '%,0)';
+        if (heroMedia) heroMedia.style.transform = 'scale(' + (1 + 0.12 * p).toFixed(4) + ') translate3d(0,' + (p * 6).toFixed(2) + '%,0)';
         heroCopy.style.transform = 'translate3d(0,' + (-p * 50).toFixed(1) + 'px,0)';
         heroCopy.style.opacity = Math.max(0, 1 - p * 1.5).toFixed(3);
         if (cue) cue.style.opacity = Math.max(0, 1 - p * 4).toFixed(3);
