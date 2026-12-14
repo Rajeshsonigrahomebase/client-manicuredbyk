@@ -41,6 +41,19 @@
   var sel = $('#service'), q = new URLSearchParams(location.search).get('service');
   if (sel && q) $$('option', sel).forEach(function (o, i) { if (o.text === q) sel.selectedIndex = i; });
 
+  /* Colour swatches (tint the painted layer) */
+  var artEl = $('[data-art]');
+  if (artEl) {
+    var sw = $$('.swatch', artEl), nm = $('.swatch-name', artEl);
+    sw.forEach(function (b) {
+      b.addEventListener('click', function () {
+        sw.forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
+        artEl.style.setProperty('--polish', b.getAttribute('data-colour'));
+        nm.textContent = b.getAttribute('data-name');
+      });
+    });
+  }
+
   /* Scroll header border */
   var header = $('.site-header');
 
@@ -78,6 +91,9 @@
   /* Scroll-linked effects, one rAF-throttled handler */
   var hero = $('.hero'), heroMedia = $('[data-hero-media]'), heroCopy = $('[data-hero-copy]'), cue = $('.scroll-cue');
   var pxs = $$('[data-parallax]'), ticking = false;
+  var art = artEl, artStage = art && $('.art-stage', art), artLive = false;
+  if (art && win.CSS && CSS.supports('position', 'sticky')) { art.classList.add('live'); artLive = true; }
+  var ease = function (t) { return t * t * (3 - 2 * t); };
   var pxScale = coarse ? 0.5 : 1;
 
   function update() {
@@ -103,6 +119,20 @@
       var y = (r.top + r.height / 2 - vh / 2) * -speed;
       $('.px', el).style.transform = 'translate3d(0,' + y.toFixed(1) + 'px,0)';
     });
+
+    if (artLive) {
+      var ar = art.getBoundingClientRect(), total = ar.height - artStage.offsetHeight;
+      var ap = clamp((header.offsetHeight - ar.top) / total);
+      var wipe = ease(clamp((ap - 0.2) / 0.55)), gl = clamp((ap - 0.72) / 0.23);
+      art.style.setProperty('--p', ap.toFixed(4));
+      art.style.setProperty('--scale', (0.84 + 0.16 * ease(clamp(ap / 0.2))).toFixed(4));
+      art.style.setProperty('--wipe', wipe.toFixed(4));
+      art.style.setProperty('--gloss', gl.toFixed(4));
+      art.style.setProperty('--glossO', Math.sin(gl * Math.PI).toFixed(3));
+      art.style.setProperty('--brushO', wipe > 0.002 && wipe < 0.998 ? 1 : 0);
+      art.style.setProperty('--bob', (Math.sin(wipe * Math.PI * 4) * 1.5).toFixed(2));
+      art.setAttribute('data-stage', ap < 0.22 ? 0 : ap < 0.75 ? 1 : 2);
+    }
 
     darks.forEach(function (d) {
       var r = d.getBoundingClientRect();
