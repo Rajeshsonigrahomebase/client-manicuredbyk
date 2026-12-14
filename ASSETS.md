@@ -5,7 +5,7 @@ The scroll animation is built and working. It currently shows labelled photo slo
 `.ph` placeholders for `<img>` tags by hand).
 
 ## Status
-Eight real photos (consent confirmed by the owner) are now used in the hero, treatments, gallery and services. Still needed: the aligned bare/painted pair and brush above, a portrait of Khushboo, a studio photo, and a removal photo.
+Eight real photos (consent confirmed by the owner) are now used in the hero, treatments, gallery and services. Still needed: the aligned bare/painted pair and brush above, a studio photo, and a removal photo.
 
 ## Honesty rules
 - Real photos of Khushboo's work are best. Use client hands only with written consent.
